@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 230 25% 5%;
+    --foreground: 210 40% 93%;
+
+    --card: 230 20% 8%;
+    --card-foreground: 210 40% 93%;
+
+    --popover: 230 20% 8%;
+    --popover-foreground: 210 40% 93%;
+
+    --primary: 195 100% 50%;
+    --primary-foreground: 230 25% 5%;
+
+    --secondary: 270 80% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 15% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 340 95% 55%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 15% 18%;
+    --input: 230 15% 15%;
+    --ring: 195 100% 50%;
+
+    --radius: 0.5rem;
+
+    --neon-cyan: 195 100% 50%;
+    --neon-purple: 270 80% 60%;
+    --neon-red: 0 85% 55%;
+    --neon-green: 145 80% 45%;
+    --neon-orange: 30 95% 55%;
+    --neon-pink: 340 95% 55%;
+
+    --sidebar-background: 230 20% 6%;
+    --sidebar-foreground: 210 40% 93%;
+    --sidebar-primary: 195 100% 50%;
+    --sidebar-primary-foreground: 230 25% 5%;
+    --sidebar-accent: 230 15% 12%;
+    --sidebar-accent-foreground: 210 40% 93%;
+    --sidebar-border: 230 15% 15%;
+    --sidebar-ring: 195 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .neon-glow {
+    box-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.3),
+                0 0 30px hsl(var(--neon-cyan) / 0.15),
+                0 0 60px hsl(var(--neon-cyan) / 0.05);
+  }
+
+  .neon-glow-purple {
+    box-shadow: 0 0 10px hsl(var(--neon-purple) / 0.3),
+                0 0 30px hsl(var(--neon-purple) / 0.15),
+                0 0 60px hsl(var(--neon-purple) / 0.05);
+  }
+
+  .neon-glow-red {
+    box-shadow: 0 0 10px hsl(var(--neon-red) / 0.4),
+                0 0 30px hsl(var(--neon-red) / 0.2);
+  }
+
+  .neon-text {
+    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.5),
+                 0 0 20px hsl(var(--neon-cyan) / 0.3);
+  }
+
+  .neon-text-red {
+    text-shadow: 0 0 10px hsl(var(--neon-red) / 0.5),
+                 0 0 20px hsl(var(--neon-red) / 0.3);
+  }
+
+  .glass-panel {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50 rounded-lg;
+  }
+
+  .war-room-grid {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.15) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .xp-bar-glow {
+    box-shadow: 0 0 8px hsl(var(--neon-cyan) / 0.6),
+                inset 0 0 8px hsl(var(--neon-cyan) / 0.3);
+  }
+
+  .streak-fire {
+    animation: fireGlow 1.5s ease-in-out infinite alternate;
+  }
+
+  .pulse-urgent {
+    animation: urgentPulse 2s ease-in-out infinite;
+  }
+
+  .scan-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--neon-cyan) / 0.5), transparent);
+    animation: scanLine 3s linear infinite;
+  }
+}
+
+@keyframes fireGlow {
+  from { filter: drop-shadow(0 0 4px hsl(30 95% 55% / 0.6)); }
+  to { filter: drop-shadow(0 0 12px hsl(30 95% 55% / 0.9)) drop-shadow(0 0 20px hsl(0 85% 55% / 0.4)); }
+}
+
+@keyframes urgentPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes scanLine {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 5px hsl(var(--neon-cyan) / 0.3); }
+  50% { box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.6), 0 0 40px hsl(var(--neon-cyan) / 0.2); }
+}
+
+/* Personal mode ambient background */
+.personal-bg {
+  background: radial-gradient(ellipse at 20% 50%, rgba(139, 92, 246, 0.06) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(236, 72, 153, 0.05) 0%, transparent 60%),
+              #0e0a1f;
+}
+
+.personal-glow {
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.2), 0 0 40px rgba(139, 92, 246, 0.08);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.xp-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
